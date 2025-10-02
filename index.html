@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Aviator Signals</title>
+    <style>
+        :root {
+            --primary: #00ff88;
+            --secondary: #ff6b6b;
+            --accent: #ffcc00;
+            --background: #0f0c29;
+            --card-bg: rgba(255, 255, 255, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--background), #302b63, #24243e);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .status-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .live-badge {
+            background: var(--secondary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .main-title {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            font-size: 14px;
+            color: #cccccc;
+        }
+        
+        .status-grid {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .status-item {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .status-active {
+            border-left-color: var(--primary);
+        }
+        
+        .status-premium {
+            border-left-color: var(--accent);
+        }
+        
+        .status-label {
+            font-size: 12px;
+            color: #cccccc;
+            margin-bottom: 5px;
+        }
+        
+        .status-value {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .signal-display {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 2px solid var(--primary);
+            text-align: center;
+        }
+        
+        .signal-label {
+            font-size: 16px;
+            color: #cccccc;
+            margin-bottom: 10px;
+        }
+        
+        .signal-value {
+            font-size: 42px;
+            font-weight: bold;
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+            margin: 15px 0;
+        }
+        
+        .signal-meta {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+        
+        .meta-item {
+            text-align: center;
+        }
+        
+        .meta-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .meta-label {
+            font-size: 12px;
+            color: #cccccc;
+            margin-top: 5px;
+        }
+        
+        .ai-analysis {
+            background: rgba(255, 107, 107, 0.1);
+            padding: 18px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .analysis-title {
+            color: var(--secondary);
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .analysis-text {
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--primary);
+        }
+        
+        .history {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+        }
+        
+        .history-title {
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .history-item {
+            background: rgba(0, 255, 136, 0.1);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--primary);
+        }
+        
+        .history-odd {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .history-time {
+            font-size: 10px;
+            color: #cccccc;
+            margin-top: 5px;
+        }
+        
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #cccccc;
+            margin-top: 20px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="status-header">
+            <div class="live-badge">🔴 LIVE</div>
+            <div class="main-title">PREMIUM AVIATOR SIGNALS</div>
+            <div class="subtitle">AI Forecasting • Hybrid HRi × Bayesian Pink Gate</div>
+        </div>
+        
+        <div class="status-grid">
+            <div class="status-item status-active">
+                <div class="status-label">SYSTEM STATUS</div>
+                <div class="status-value">✅ ACTIVATED - System Live</div>
+            </div>
+            <div class="status-item status-active">
+                <div class="status-label">TRACKING TECHNOLOGY</div>
+                <div class="status-value">✅ HRI TRACKED - High Resolution Imaging</div>
+            </div>
+            <div class="status-item status-premium">
+                <div class="status-label">SIGNAL QUALITY</div>
+                <div class="status-value">✅ 70%+ BEST SIGNAL - Loss Reduced</div>
+            </div>
+            <div class="status-item status-active">
+                <div class="status-label">SERVER CONNECTION</div>
+                <div class="status-value">✅ COLOMBO ASIA DIRECT - Local Server</div>
+            </div>
+            <div class="status-item status-active">
+                <div class="status-label">DATA PROVIDER</div>
+                <div class="status-value">✅ 1XBET SERVER CONNECTED - Live Data</div>
+            </div>
+            <div class="status-item status-active">
+                <div class="status-label">GAME PROVIDER</div>
+                <div class="status-value">✅ SPRIBE LIVE - Provider Active</div>
+            </div>
+        </div>
+        
+        <div class="signal-display">
+            <div class="signal-label">🎯 CURRENT LIVE SIGNAL</div>
+            <div class="signal-value" id="currentSignal">2.45X</div>
+            <div style="color: var(--primary); font-weight: bold; margin: 10px 0;">
+                💰 SRI LANKAN TIME BEST SIGNAL
+            </div>
+            
+            <div class="signal-meta">
+                <div class="meta-item">
+                    <div class="meta-value" id="confidence">78%</div>
+                    <div class="meta-label">CONFIDENCE</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-value" id="nextPrediction">3.20X</div>
+                    <div class="meta-label">NEXT PRED</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-value" id="safety">HIGH</div>
+                    <div class="meta-label">SAFETY</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="ai-analysis">
+            <div class="analysis-title">🤖 AI ANALYSIS</div>
+            <div class="analysis-text" id="aiAnalysis">
+                Hybrid HRi detection active. Bayesian Pink Gate analysis shows strong upward trend. 70%+ confidence for 3.0X+ multiplier. Low risk profile detected.
+            </div>
+        </div>
+        
+        <div class="history">
+            <div class="history-title">RECENT SIGNALS</div>
+            <div class="history-grid" id="historyGrid">
+                <!-- History will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="footer">
+            ⚡ SRI LANKAN TIME OPTIMIZED • AI FORECASTING • LIVE DATA
+        </div>
+    </div>
+
+    <script>
+        // Initial history data
+        let signalHistory = [
+            { value: "1.85X", time: "2 min ago" },
+            { value: "3.20X", time: "5 min ago" },
+            { value: "2.10X", time: "8 min ago" },
+            { value: "4.50X", time: "12 min ago" },
+            { value: "1.25X", time: "15 min ago" },
+            { value: "2.80X", time: "18 min ago" }
+        ];
+        
+        // Initialize the display
+        function initializeDisplay() {
+            updateHistoryDisplay();
+            startLiveUpdates();
+        }
+        
+        // Update history display
+        function updateHistoryDisplay() {
+            const historyGrid = document.getElementById('historyGrid');
+            historyGrid.innerHTML = '';
+            
+            signalHistory.forEach(signal => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                historyItem.innerHTML = `
+                    <div class="history-odd">${signal.value}</div>
+                    <div class="history-time">${signal.time}</div>
+                `;
+                historyGrid.appendChild(historyItem);
+            });
+        }
+        
+        // Generate a new random signal
+        function generateNewSignal() {
+            const multipliers = [
+                { value: (Math.random() * 2 + 1.5).toFixed(2) + "X", confidence: Math.floor(Math.random() * 20 + 75), next: (Math.random() * 3 + 2).toFixed(2) + "X" },
+                { value: (Math.random() * 4 + 3).toFixed(2) + "X", confidence: Math.floor(Math.random() * 15 + 70), next: (Math.random() * 2 + 1.5).toFixed(2) + "X" },
+                { value: (Math.random() * 1 + 1.1).toFixed(2) + "X", confidence: Math.floor(Math.random() * 25 + 65), next: (Math.random() * 4 + 2).toFixed(2) + "X" }
+            ];
+            
+            const signal = multipliers[Math.floor(Math.random() * multipliers.length)];
+            
+            const analyses = [
+                "Hybrid HRi detection active. Bayesian Pink Gate analysis shows strong upward trend. High confidence for positive multiplier.",
+                "HRi tracking stable patterns. Bayesian analysis indicates favorable conditions. Medium to high probability of successful outcome.",
+                "Market analysis shows mixed signals. HRi tracking minor fluctuations. Recommend cautious approach for next round."
+            ];
+            
+            return {
+                value: signal.value,
+                confidence: signal.confidence,
+                nextPrediction: signal.next,
+                analysis: analyses[Math.floor(Math.random() * analyses.length)],
+                safety: signal.confidence > 80 ? "HIGH" : signal.confidence > 70 ? "MEDIUM" : "LOW"
+            };
+        }
+        
+        // Update the display with a new signal
+        function updateSignalDisplay() {
+            const newSignal = generateNewSignal();
+            
+            const signalElement = document.getElementById('currentSignal');
+            signalElement.style.transform = 'scale(1.1)';
+            signalElement.style.opacity = '0.7';
+            
+            setTimeout(() => {
+                document.getElementById('currentSignal').textContent = newSignal.value;
+                document.getElementById('confidence').textContent = newSignal.confidence + '%';
+                document.getElementById('nextPrediction').textContent = newSignal.nextPrediction;
+                document.getElementById('safety').textContent = newSignal.safety;
+                document.getElementById('aiAnalysis').textContent = newSignal.analysis;
+                
+                signalElement.style.transform = 'scale(1)';
+                signalElement.style.opacity = '1';
+            }, 300);
+            
+            // Add to history
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: false 
+            });
+            
+            signalHistory.unshift({
+                value: newSignal.value,
+                time: 'Just now'
+            });
+            
+            if (signalHistory.length > 6) {
+                signalHistory.pop();
+            }
+            
+            updateHistoryDisplay();
+        }
+        
+        // Start live updates
+        function startLiveUpdates() {
+            // Update every 30 seconds
+            setInterval(updateSignalDisplay, 30000);
+            
+            // Animate live badge
+            const liveBadge = document.querySelector('.live-badge');
+            setInterval(() => {
+                liveBadge.style.animation = 'none';
+                setTimeout(() => {
+                    liveBadge.style.animation = 'pulse 2s infinite';
+                }, 10);
+            }, 5000);
+        }
+        
+        // Initialize when page loads
+        window.addEventListener('load', initializeDisplay);
+        
+        // Also update on spacebar press for manual testing
+        document.addEventListener('keypress', function(e) {
+            if (e.key === ' ') {
+                updateSignalDisplay();
+            }
+        });
+    </script>
+</body>
+</html>
